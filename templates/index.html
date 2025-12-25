@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Прогноз погоды</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+        .error { color: red; }
+        .cache { color: green; }
+        label { display: block; margin-bottom: 8px; }
+        select { padding: 4px; }
+        button { padding: 6px 12px; }
+        .block { margin-top: 20px; padding: 10px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+<h1>Прогноз погоды</h1>
+
+<form action="/weather" method="post">
+    <label>
+        Город:
+        <select name="city">
+            <option value="amsterdam">Амстердам</option>
+            <option value="rotterdam">Роттердам</option>
+            <option value="moscow">Москва</option>
+            <option value="london">Лондон</option>
+            <option value="paris">Париж</option>
+        </select>
+    </label>
+    <button type="submit">Показать погоду</button>
+</form>
+
+{{if .Error}}
+<div class="block error">
+    Ошибка: {{.Error}}
+</div>
+{{end}}
+
+{{if .Time}}
+<div class="block">
+    <h2>Погода для: {{.City}}</h2>
+    <p>Координаты: {{printf "%.4f" .Latitude}}, {{printf "%.4f" .Longitude}}</p>
+    <p>Температура: {{printf "%.1f" .Temperature}} °C</p>
+    <p>Скорость ветра: {{printf "%.1f" .WindSpeed}} м/с</p>
+    <p>Код погоды (по Open-Meteo): {{.WeatherCode}}</p>
+    <p>Время измерения: {{.Time}}</p>
+
+    {{if .FromCache}}
+    <p class="cache">Данные получены из кэша</p>
+    {{else}}
+    <p>Данные только что получены с внешнего API</p>
+    {{end}}
+</div>
+{{end}}
+
+</body>
+</html>
